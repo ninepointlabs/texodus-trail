@@ -86,10 +86,12 @@ jobs:
       - name: Check
         run: packaging/appimage/test.sh "dist/texodus-trail-${{ steps.what.outputs.version }}-x86_64.AppImage"
       - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           name: appimage
           path: dist/texodus-trail-*-x86_64.AppImage*
           if-no-files-found: error
+          retention-days: 1
 
   # Releases and hand-run backfills only; pull requests stop after the build.
   upload:
